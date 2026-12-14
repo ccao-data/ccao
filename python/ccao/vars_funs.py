@@ -1,6 +1,5 @@
 # Functions for translating variables between different data sources
 import os
-import typing
 
 import pandas as pd
 
@@ -41,12 +40,12 @@ VAR_NAME_PREFIX = "var_name"
 
 
 def vars_rename(
-    data: typing.Union[typing.List[str], pd.DataFrame],
+    data: list[str] | pd.DataFrame,
     names_from: str,
     names_to: str,
     output_type: str = "inplace",
-    dictionary: typing.Optional[pd.DataFrame] = None,
-) -> typing.Union[typing.List[str], pd.DataFrame]:
+    dictionary: pd.DataFrame | None = None,
+) -> list[str] | pd.DataFrame:
     """
     Rename variables from one naming convention to another.
 
@@ -157,10 +156,10 @@ def vars_rename(
 
 def vars_recode(
     data: pd.DataFrame,
-    cols: typing.Optional[typing.List[str]] = None,
+    cols: list[str] | None = None,
     code_type: str = "long",
     as_factor: bool = True,
-    dictionary: typing.Optional[pd.DataFrame] = None,
+    dictionary: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """
     Replace numerically coded variables with human-readable values.
@@ -286,7 +285,7 @@ def vars_recode(
     # vars dict
     def transform_column(
         col: pd.Series, var_name: str, values_to: str, as_factor: bool
-    ) -> typing.Union[pd.Series, pd.Categorical]:
+    ) -> pd.Series | pd.Categorical:
         if var_name in dict_long["var_name"].values:
             var_rows = dict_long[dict_long["var_name"] == var_name]
             # Get a dictionary mapping the possible codes to their values.

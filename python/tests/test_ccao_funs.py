@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any, List, Tuple
+from typing import Any, Self
 
 import pandas as pd
 import pytest
@@ -10,11 +10,11 @@ from ccao.ccao_funs import AWS_S3_DVC_BUCKET, ccao_download_model_input_data
 
 
 class _FakeCursor:
-    def __init__(self, rows: List[tuple], cols: List[str]) -> None:
+    def __init__(self, rows: list[tuple], cols: list[str]) -> None:
         self._rows = rows
         self._cols = cols
 
-    def __enter__(self) -> "_FakeCursor":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:
@@ -23,16 +23,16 @@ class _FakeCursor:
     def execute(self, sql: str) -> None:
         return None
 
-    def fetchall(self) -> List[tuple]:
+    def fetchall(self) -> list[tuple]:
         return self._rows
 
     @property
-    def description(self) -> List[tuple]:
+    def description(self) -> list[tuple]:
         return [(c, None, None, None, None, None, None) for c in self._cols]
 
 
 class _FakeConn:
-    def __init__(self, rows: List[tuple], cols: List[str]) -> None:
+    def __init__(self, rows: list[tuple], cols: list[str]) -> None:
         self._rows = rows
         self._cols = cols
 
@@ -43,7 +43,7 @@ class _FakeConn:
 def mock_cursor_execute(
     monkeypatch: pytest.MonkeyPatch,
     assessment_group: str,
-) -> Tuple[List[str], List[tuple]]:
+) -> tuple[list[str], list[tuple]]:
     """Helper to mock a pyathena Connection and Cursor returning deterministic
     output without making API calls."""
     cols = [
@@ -105,14 +105,14 @@ def mock_cursor_execute_empty(
 
 def make_mock_read_parquet(
     monkeypatch, succeed_on: str, assessment_group: str
-) -> List[str]:
+) -> list[str]:
     """
     Create and register a mock for pd.read_parquet that succeeds only on the
     specified path tier. Returns the list of called paths.
 
     succeed_on: one of "group_folder", "root_md5", "root_flat", "none"
     """
-    called_paths: List[str] = []
+    called_paths: list[str] = []
     expected_folder = (
         "model-condo-avm" if assessment_group == "condo" else "model-res-avm"
     )
@@ -342,7 +342,7 @@ def test_ccao_download_model_input_data_raises_for_missing_dvc_hash(
 
 
 def test_ccao_download_model_input_data_raises_on_invalid_file_key() -> None:
-    called_paths: List[str] = []
+    called_paths: list[str] = []
 
     with pytest.raises(ValueError) as excinfo:
         ccao_download_model_input_data(

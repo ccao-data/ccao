@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import os
-from typing import Dict, List, Union
 
 import pandas as pd
 from pyathena import connect
@@ -11,8 +10,8 @@ AWS_S3_DVC_BUCKET = "s3://ccao-data-dvc-us-east-1"
 
 def ccao_download_model_input_data(
     run_id: str,
-    file_keys: Union[str, List[str]],
-) -> Union[pd.DataFrame, Dict[str, pd.DataFrame]]:
+    file_keys: str | list[str],
+) -> pd.DataFrame | dict[str, pd.DataFrame]:
     """
     Download one or more DVC-tracked input datasets for a given model run.
 
@@ -37,7 +36,7 @@ def ccao_download_model_input_data(
         files_list = list(file_keys)
         single = False
 
-    md5_map: Dict[str, str] = {
+    md5_map: dict[str, str] = {
         "assessment": "dvc_md5_assessment_data",
         "complex_id": "dvc_md5_complex_id_data",
         "land_nbhd_rate": "dvc_md5_land_nbhd_rate_data",
@@ -124,7 +123,7 @@ def ccao_download_model_input_data(
         for s3_path in paths_to_try:
             try:
                 return pd.read_parquet(s3_path, engine="pyarrow")
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 last_error = e
 
         raise FileNotFoundError(
@@ -132,5 +131,5 @@ def ccao_download_model_input_data(
             + ", ".join(paths_to_try)
         ) from last_error
 
-    out: Dict[str, pd.DataFrame] = {k: _read_file(k) for k in files_list}
+    out: dict[str, pd.DataFrame] = {k: _read_file(k) for k in files_list}
     return out[files_list[0]] if single else out

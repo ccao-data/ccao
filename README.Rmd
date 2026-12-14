@@ -71,7 +71,7 @@ sample_data %>%
       round_type = "ceiling"
     )
   ) %>%
-  vars_recode(type = "long") %>%
+  vars_recode(code_type = "long") %>%
   vars_rename(names_from = "athena", names_to = "pretty") %>%
   kable(digits = 3)
 ```
