@@ -86,7 +86,7 @@ def ccao_download_model_input_data(
         rows = cur.fetchall()
         cols = [d[0] for d in cur.description]
 
-    dvc_params = pd.DataFrame(rows, columns=pd.Index(cols))
+    dvc_params = pd.DataFrame(rows, columns=cols)
 
     if dvc_params.empty:
         raise ValueError(

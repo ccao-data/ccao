@@ -307,7 +307,7 @@ def vars_recode(
         return col
 
     # Recode specified columns, or all columns if none were specified
-    cols = cols or list(data.columns)
+    cols = cols or list(data.columns)  # Cast to list so ty knows it's iterable
     for var_name in cols:
         if var_name in data.columns:
             data[var_name] = transform_column(
