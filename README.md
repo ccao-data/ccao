@@ -76,17 +76,17 @@ sample_data %>%
       round_type = "ceiling"
     )
   ) %>%
-  vars_recode(type = "long") %>%
+  vars_recode(code_type = "long") %>%
   vars_rename(names_from = "athena", names_to = "pretty") %>%
   kable(digits = 3)
 ```
 
 | PIN           | Year | Year Built | Garage 1 Size | Exterior Wall Material | Township Code | Township Name | Triad Name | Next Reass. Year |
 |:--------------|:-----|-----------:|:--------------|:-----------------------|:--------------|:--------------|:-----------|-----------------:|
-| 10-25-417-036 | 2015 |       1948 | 0 cars        | Masonry                | 72            | Lake          | City       |             2024 |
-| 09-36-323-055 | 2019 |       1923 | 0 cars        | Frame + Masonry        | 73            | Lake View     | City       |             2024 |
-| 10-25-319-045 | 2018 |       1951 | 2 cars        | Masonry                | 71            | Jefferson     | City       |             2024 |
-| 13-25-323-004 | 2019 |       1969 | 0 cars        | Masonry                | 72            | Lake          | City       |             2024 |
+| 10-25-417-036 | 2015 |       1948 | 0 cars        | Masonry                | 72            | Lake          | City       |             2027 |
+| 09-36-323-055 | 2019 |       1923 | 0 cars        | Frame + Masonry        | 73            | Lake View     | City       |             2027 |
+| 10-25-319-045 | 2018 |       1951 | 2 cars        | Masonry                | 71            | Jefferson     | City       |             2027 |
+| 13-25-323-004 | 2019 |       1969 | 0 cars        | Masonry                | 72            | Lake          | City       |             2027 |
 
 ## CCAO colors
 
@@ -96,4 +96,4 @@ colors used in the CCAO logo. Typically navy and gold are used for
 discrete values in plots. The hex codes for these colors are available
 via the named list `ccao_colors`.
 
-<img src="man/figures/README-colors-1.png" width="100%" />
+<img src="man/figures/README-colors-1.png" alt="" width="100%" />

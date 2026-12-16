@@ -2,7 +2,7 @@
 # R specific hooks: https://github.com/lorenzwalthert/precommit
 repos:
 -   repo: https://github.com/lorenzwalthert/precommit
-    rev: v0.4.3.9032
+    rev: c58a343b652b5fe6b8723907e82eb0546025fb86 # v0.4.3.9035
     hooks:
     -   id: style-files
         args: [--style_pkg=styler, --style_fun=tidyverse_style]
@@ -17,7 +17,7 @@ repos:
     -   id: deps-in-desc
         args: [--allow_private_imports]
 -   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
     hooks:
     -   id: check-added-large-files
         args: ['--maxkb=200']
@@ -40,14 +40,25 @@ repos:
         files: data/vars_dict.rda
         language: r
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.7
+    rev: v0.17.7
     hooks:
       # Python linter. Ruff recommends running this before the formatter to
       # avoid conflicts when using the --fix flag
-      - id: ruff
+      - id: ruff-check
         args:
           - --fix
         files: ^python/
       # Formatter
       - id: ruff-format
         files: ^python/
+-   repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.4.0
+    hooks:
+      - id: ty
+        # Don't update lockfile or venv, and ensure all extra dependencies are
+        # installed in the pre-commit environment
+        args:
+            - --isolated
+            - --all-extras
+            - --project
+            - python

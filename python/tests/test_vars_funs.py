@@ -27,6 +27,7 @@ class TestVarsRename:
             "Garage 1 Size",
         ]
         if output_type == "inplace":
+            assert isinstance(result, pd.DataFrame)
             assert list(result.columns) == expected
         else:
             assert result == expected
@@ -322,6 +323,7 @@ class TestVarsRecode:
         cols = ccao.vars_rename(
             cols, names_from="model", names_to=input_format
         )
+        assert isinstance(cols, list)
         code_type = "short"
         expected_output = pd.DataFrame(
             {
