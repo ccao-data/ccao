@@ -51,3 +51,10 @@ repos:
       # Formatter
       - id: ruff-format
         files: ^python/
+-   repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.4.0
+    hooks:
+      - id: ty
+        # Don't update lockfile or venv, and ensure all extra dependencies are
+        # installed in the pre-commit environment
+        args: [--isolated, --all-extras, --project, python]

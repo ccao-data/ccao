@@ -1,10 +1,11 @@
 # Functions for translating variables between different data sources
 import os
+from typing import Any
 
 import pandas as pd
 
 # Load the default variable dictionary
-vars_dict_read_kwargs = {
+vars_dict_read_kwargs: dict[str, Any] = {
     "dtype": "str",
     "keep_default_na": False,
     "na_values": [""],
@@ -306,7 +307,7 @@ def vars_recode(
         return col
 
     # Recode specified columns, or all columns if none were specified
-    cols = cols or data.columns
+    cols = cols or list(data.columns)
     for var_name in cols:
         if var_name in data.columns:
             data[var_name] = transform_column(
